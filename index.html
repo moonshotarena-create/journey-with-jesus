@@ -1,4 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A Journey with Jesus</title>
+<meta property="og:type" content="website"><meta property="og:title" content="A Journey with Jesus"><meta property="og:description" content="A special blessing is waiting here, just for you.">
+<meta property="og:url" content="https://jwj.pages.dev/"><meta property="og:image" content="https://jwj.pages.dev/assets/jesus.jpg">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;color:#5a3f2b;text-align:center;background:linear-gradient(#fff6e3,#fde9df,#eef3e2) fixed;min-height:100vh;overflow-x:hidden}
 main{max-width:760px;margin:auto;padding:20px 16px}
@@ -20,9 +22,17 @@ input{border:1px solid #d9bd97;text-align:center}button{border:0;background:line
 .p{position:fixed;top:-30px;pointer-events:none;animation:fall linear infinite;opacity:.7}
 @keyframes zoom{to{transform:scale(1.07)}}@keyframes fall{to{transform:translate(60px,110vh) rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.p,.down{display:none}}
+#rays{position:fixed;left:50%;top:28vh;width:180vmax;height:180vmax;margin:-90vmax;z-index:-1;pointer-events:none;background:repeating-conic-gradient(#ffd36b55 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(circle,#000,transparent 55%);mask:radial-gradient(circle,#000,transparent 55%);animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#mute{position:fixed;right:12px;bottom:12px;z-index:8;width:52px;height:52px;margin:0;padding:0;border-radius:50%}
+#candle{background:none;width:120px;color:#5a3f2b;padding:0}
+.flame{display:block;width:26px;height:42px;margin:0 auto 2px;border-radius:50% 50% 45% 45%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 75%,#fff,#ffd34d 45%,#ff7a1a);box-shadow:0 0 35px 14px #ffbd4788;opacity:0;transition:opacity .8s;animation:flick .5s ease-in-out infinite alternate}
+.wax{display:block;width:34px;height:80px;margin:auto;border-radius:8px;background:linear-gradient(90deg,#fff8e8,#e8d3ab)}
+.lit .flame{opacity:1}@keyframes flick{to{transform:scale(.92,1.08) rotate(3deg)}}
 </style></head><body>
 <audio id="song" src="assets/song.mp3" autoplay loop preload="auto"></audio>
-<div id="veil"></div>
+<div id="rays"></div><div id="veil"></div>
+<button id="mute" type="button" aria-label="Music on or off">🔊</button>
 <main>
 <section id="entry" class="screen"><div class="pic r"><img src="assets/jesus.jpg" alt="Jesus with children"></div>
 <form id="form" class="card r"><h1>What is your name, dear child?</h1><p>A special blessing is waiting here, just for you.</p>
@@ -30,7 +40,8 @@ input{border:1px solid #d9bd97;text-align:center}button{border:0;background:line
 <section id="bless" class="screen" hidden><h1 class="r" id="hello"></h1><div class="pic r"><img src="assets/jesus.jpg" alt="Jesus with children"></div>
 <div class="card r"><p class="verse" id="verse"></p><small id="ref"></small></div>
 <div class="card r"><h2>A little prayer for you</h2><p id="prayer"></p><p>Amen.</p></div>
-<div class="card r"><h2>May you bloom beautifully in God’s love 🌷</h2><p>May His light guide your steps, today and always.</p></div></section>
+<div class="card r"><h2>May you bloom beautifully in God’s love 🌷</h2><p>May His light guide your steps, today and always.</p></div>
+<div class="card r"><h2>Light a candle</h2><button id="candle" type="button" aria-label="Light the candle"><span class="flame"></span><span class="wax"></span></button><p id="lit">Tap the candle and say a little prayer.</p><button id="save" type="button">Save my blessing card 💌</button></div></section>
 <footer class="r"><p>Made with love and prayers · MCYM Hennur</p></footer>
 </main>
 <script src="verses.js"></script>
@@ -61,4 +72,16 @@ c.o+=(1-far-c.o)*.07;c.y+=(m*90-c.y)*.07;
 c.el.style.opacity=c.o;if(!calm){c.el.style.transform=`translateY(${c.y}px) scale(${.88+.12*c.o})`;c.el.style.filter=`blur(${(1-c.o)*7}px)`}}
 requestAnimationFrame(flow)}
 for(let i=0;i<14;i++){const p=document.createElement('span');p.className='p';p.textContent=i%3?'🌸':'✨';p.style.left=Math.random()*100+'%';p.style.animationDuration=9+Math.random()*9+'s';p.style.animationDelay=-Math.random()*18+'s';document.body.append(p)}
+$('mute').onclick=()=>{if(song.paused){song.muted=false;play()}else song.muted=!song.muted;$('mute').textContent=song.muted?'🔇':'🔊'};
+$('candle').onclick=()=>{$('candle').classList.add('lit');$('lit').textContent='Your candle is lit. God hears your prayer. 🙏'};
+$('save').onclick=()=>{const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d'),img=document.querySelector('#bless img');
+const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#fff6e3');g.addColorStop(.5,'#fde9df');g.addColorStop(1,'#eef3e2');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+const k=Math.min(960/img.naturalWidth,900/img.naturalHeight),w=img.naturalWidth*k,h=img.naturalHeight*k;x.drawImage(img,(1080-w)/2,400,w,h);
+x.textAlign='center';x.fillStyle='#5a3f2b';let y=h+540;
+const write=(t,size,style='')=>{x.font=`${style} ${size}px Georgia,serif`;let l='';for(const word of t.split(' ')){const n=l?l+' '+word:word;if(l&&x.measureText(n).width>940){x.fillText(l,540,y);y+=size*1.35;l=word}else l=n}x.fillText(l,540,y,940);y+=size*1.8};
+write($('hello').textContent,56,'bold');write('“'+text.replace(/^[“"]|[”"]$/g,'')+'”',44,'italic');write(ref,34);
+x.font='30px Georgia,serif';x.fillText('MCYM Hennur',540,1880);
+c.toBlob(async b=>{const f=new File([b],'my-blessing.png',{type:'image/png'});
+if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click()})};
 </script></body></html>
